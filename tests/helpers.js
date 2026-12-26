@@ -4,7 +4,7 @@ const path = require('node:path');
 
 const root = path.resolve(__dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
-const GLOBALS = ['window', 'document', 'Event', 'localStorage', 'fetch'];
+const GLOBALS = ['window', 'document', 'Event', 'localStorage', 'fetch', 'requestAnimationFrame'];
 
 function createStorage(initial) {
     const store = new Map(Object.entries(initial));
@@ -30,10 +30,11 @@ function loadApp({ storage = {}, fetch } = {}) {
         document,
         Event,
         localStorage: createStorage(storage),
+        requestAnimationFrame: callback => callback(),
         fetch: fetch || (async () => { throw new Error('offline'); })
     });
     const source = ['i18n.js', 'animals.js', 'script.js'].map(read).join('\n');
-    (0, eval)(`${source}\nglobalThis.app = { animals, i18n, PHOTO_BASE };`);
+    (0, eval)(`${source}\nglobalThis.app = { animals, i18n };`);
     return global.app;
 }
 

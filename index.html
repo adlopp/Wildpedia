@@ -20,7 +20,6 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="theme-color" content="#2d6a4f">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="preconnect" href="https://upload.wikimedia.org">
     <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="styles.css">
     <script>
@@ -53,19 +52,23 @@
     <header class="masthead">
         <div class="masthead-inner">
             <a href="#inicio" class="wordmark"><svg class="icon" aria-hidden="true"><use href="#i-paw"/></svg>Wildpedia</a>
-            <nav class="site-menu" id="siteMenu" data-i18n-label="nav.label" aria-label="Secciones">
-                <ul class="nav-menu">
-                    <li><a href="#mamiferos" data-i18n="nav.mamiferos">Mamíferos</a></li>
-                    <li><a href="#aves" data-i18n="nav.aves">Aves</a></li>
-                    <li><a href="#reptiles" data-i18n="nav.reptiles">Reptiles</a></li>
-                    <li><a href="#acuaticos" data-i18n="nav.acuaticos">Acuáticos</a></li>
-                    <li><a href="#favorites-section" data-i18n="nav.favoritos">Favoritos</a></li>
-                </ul>
-            </nav>
+            <div class="site-menu" id="siteMenu">
+                <nav data-i18n-label="nav.label" aria-label="Secciones">
+                    <ul class="nav-menu">
+                        <li><a href="#mamiferos" data-i18n="nav.mamiferos">Mamíferos</a></li>
+                        <li><a href="#aves" data-i18n="nav.aves">Aves</a></li>
+                        <li><a href="#reptiles" data-i18n="nav.reptiles">Reptiles</a></li>
+                        <li><a href="#acuaticos" data-i18n="nav.acuaticos">Acuáticos</a></li>
+                        <li><a href="#favorites-section" data-i18n="nav.favoritos">Favoritos</a></li>
+                    </ul>
+                </nav>
+                <div class="menu-extra">
+                    <button type="button" class="round" id="langToggle" lang="en" aria-label="English">EN</button>
+                    <button type="button" class="round" id="themeToggle" aria-label="Modo oscuro"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg></button>
+                </div>
+            </div>
             <div class="tools">
-                <button type="button" class="round" id="langToggle" lang="en" aria-label="English">EN</button>
                 <button type="button" class="round" id="randomBtn" data-i18n-label="tools.random" aria-label="Animal al azar"><svg class="icon" aria-hidden="true"><use href="#i-dice"/></svg></button>
-                <button type="button" class="round" id="themeToggle" aria-label="Modo oscuro"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg></button>
                 <button type="button" class="round" id="authBtn" aria-label="Iniciar sesión"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg><span id="authName"></span></button>
                 <button type="button" class="round menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="siteMenu" data-i18n-label="nav.menu" aria-label="Menú"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
             </div>
@@ -89,23 +92,23 @@
             </div>
             <div class="hero-gallery">
                     <button type="button" class="photo-link" data-open="zorro">
-                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Portrait_of_a_red_fox_in_Rautas_fj%C3%A4llurskog_%284%C3%973%29.jpg/500px-Portrait_of_a_red_fox_in_Rautas_fj%C3%A4llurskog_%284%C3%973%29.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Portrait_of_a_red_fox_in_Rautas_fj%C3%A4llurskog_%284%C3%973%29.jpg/330px-Portrait_of_a_red_fox_in_Rautas_fj%C3%A4llurskog_%284%C3%973%29.jpg 330w, https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Portrait_of_a_red_fox_in_Rautas_fj%C3%A4llurskog_%284%C3%973%29.jpg/500px-Portrait_of_a_red_fox_in_Rautas_fj%C3%A4llurskog_%284%C3%973%29.jpg 500w, https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Portrait_of_a_red_fox_in_Rautas_fj%C3%A4llurskog_%284%C3%973%29.jpg/960px-Portrait_of_a_red_fox_in_Rautas_fj%C3%A4llurskog_%284%C3%973%29.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Portrait_of_a_red_fox_in_Rautas_fj%C3%A4llurskog_%284%C3%973%29.jpg/1280px-Portrait_of_a_red_fox_in_Rautas_fj%C3%A4llurskog_%284%C3%973%29.jpg 1280w" sizes="(min-width: 641px) 500px, 340px" width="3840" height="2880" alt="Zorro rojo de pie sobre la nieve" style="object-position: 78% 50%" >
+                        <img src="img/portada-zorro-480.webp" srcset="img/portada-zorro-240.webp 240w, img/portada-zorro-480.webp 480w" sizes="(min-width: 641px) 212px, 150px" width="480" height="520" alt="Zorro rojo de pie sobre la nieve">
                         <span>Zorro</span>
                     </button>
                     <button type="button" class="photo-link" data-open="flamenco">
-                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/010_Greater_flamingos_male_and_female_in_the_Camargue_during_mating_season_Photo_by_Giles_Laurent.jpg/500px-010_Greater_flamingos_male_and_female_in_the_Camargue_during_mating_season_Photo_by_Giles_Laurent.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/010_Greater_flamingos_male_and_female_in_the_Camargue_during_mating_season_Photo_by_Giles_Laurent.jpg/330px-010_Greater_flamingos_male_and_female_in_the_Camargue_during_mating_season_Photo_by_Giles_Laurent.jpg 330w, https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/010_Greater_flamingos_male_and_female_in_the_Camargue_during_mating_season_Photo_by_Giles_Laurent.jpg/500px-010_Greater_flamingos_male_and_female_in_the_Camargue_during_mating_season_Photo_by_Giles_Laurent.jpg 500w, https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/010_Greater_flamingos_male_and_female_in_the_Camargue_during_mating_season_Photo_by_Giles_Laurent.jpg/960px-010_Greater_flamingos_male_and_female_in_the_Camargue_during_mating_season_Photo_by_Giles_Laurent.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/010_Greater_flamingos_male_and_female_in_the_Camargue_during_mating_season_Photo_by_Giles_Laurent.jpg/1280px-010_Greater_flamingos_male_and_female_in_the_Camargue_during_mating_season_Photo_by_Giles_Laurent.jpg 1280w" sizes="(min-width: 641px) 500px, 340px" width="6429" height="4286" alt="Pareja de flamencos frente a frente en aguas poco profundas" style="object-position: 50% 50%" >
+                        <img src="img/portada-flamenco-480.webp" srcset="img/portada-flamenco-240.webp 240w, img/portada-flamenco-480.webp 480w" sizes="(min-width: 641px) 212px, 150px" width="480" height="632" alt="Pareja de flamencos frente a frente en aguas poco profundas">
                         <span>Flamenco</span>
                     </button>
                     <button type="button" class="photo-link" data-open="leon">
-                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/020_The_lion_king_Snyggve_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg/500px-020_The_lion_king_Snyggve_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/020_The_lion_king_Snyggve_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg/330px-020_The_lion_king_Snyggve_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg 330w, https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/020_The_lion_king_Snyggve_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg/500px-020_The_lion_king_Snyggve_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg 500w, https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/020_The_lion_king_Snyggve_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg/960px-020_The_lion_king_Snyggve_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/020_The_lion_king_Snyggve_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg/1280px-020_The_lion_king_Snyggve_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg 1280w" sizes="(min-width: 641px) 500px, 340px" width="5168" height="3448" alt="León macho de melena oscura tumbado sobre una roca" style="object-position: 36% 50%" fetchpriority="high">
+                        <img src="img/portada-leon-480.webp" srcset="img/portada-leon-240.webp 240w, img/portada-leon-480.webp 480w" sizes="(min-width: 641px) 212px, 150px" width="480" height="750" alt="León macho de melena oscura tumbado sobre una roca" fetchpriority="high">
                         <span>León</span>
                     </button>
                     <button type="button" class="photo-link" data-open="loro">
-                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Scarlet_macaw_%28Ara_macao_cyanopterus%29_Copan.jpg/500px-Scarlet_macaw_%28Ara_macao_cyanopterus%29_Copan.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Scarlet_macaw_%28Ara_macao_cyanopterus%29_Copan.jpg/330px-Scarlet_macaw_%28Ara_macao_cyanopterus%29_Copan.jpg 330w, https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Scarlet_macaw_%28Ara_macao_cyanopterus%29_Copan.jpg/500px-Scarlet_macaw_%28Ara_macao_cyanopterus%29_Copan.jpg 500w, https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Scarlet_macaw_%28Ara_macao_cyanopterus%29_Copan.jpg/960px-Scarlet_macaw_%28Ara_macao_cyanopterus%29_Copan.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Scarlet_macaw_%28Ara_macao_cyanopterus%29_Copan.jpg/1280px-Scarlet_macaw_%28Ara_macao_cyanopterus%29_Copan.jpg 1280w" sizes="(min-width: 641px) 500px, 340px" width="5435" height="3623" alt="Guacamayo rojo posado entre las ramas de un árbol" style="object-position: 36% 50%" >
+                        <img src="img/portada-loro-480.webp" srcset="img/portada-loro-240.webp 240w, img/portada-loro-480.webp 480w" sizes="(min-width: 641px) 212px, 150px" width="480" height="632" alt="Guacamayo rojo posado entre las ramas de un árbol">
                         <span>Loro</span>
                     </button>
                     <button type="button" class="photo-link" data-open="pezPayaso">
-                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Amphiprion_ocellaris_%28Clown_anemonefish%29_by_Nick_Hobgood.jpg/500px-Amphiprion_ocellaris_%28Clown_anemonefish%29_by_Nick_Hobgood.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Amphiprion_ocellaris_%28Clown_anemonefish%29_by_Nick_Hobgood.jpg/330px-Amphiprion_ocellaris_%28Clown_anemonefish%29_by_Nick_Hobgood.jpg 330w, https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Amphiprion_ocellaris_%28Clown_anemonefish%29_by_Nick_Hobgood.jpg/500px-Amphiprion_ocellaris_%28Clown_anemonefish%29_by_Nick_Hobgood.jpg 500w, https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Amphiprion_ocellaris_%28Clown_anemonefish%29_by_Nick_Hobgood.jpg/960px-Amphiprion_ocellaris_%28Clown_anemonefish%29_by_Nick_Hobgood.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Amphiprion_ocellaris_%28Clown_anemonefish%29_by_Nick_Hobgood.jpg/1280px-Amphiprion_ocellaris_%28Clown_anemonefish%29_by_Nick_Hobgood.jpg 1280w" sizes="(min-width: 641px) 500px, 340px" width="2200" height="1499" alt="Tres peces payaso entre los tentáculos de una anémona" style="object-position: 62% 50%" >
+                        <img src="img/portada-pezPayaso-480.webp" srcset="img/portada-pezPayaso-240.webp 240w, img/portada-pezPayaso-480.webp 480w" sizes="(min-width: 641px) 212px, 150px" width="480" height="520" alt="Tres peces payaso entre los tentáculos de una anémona">
                         <span>Pez payaso</span>
                     </button>
             </div>
@@ -210,7 +213,7 @@
             <div class="bento">
                 <article class="note note-photo">
                     <button type="button" class="photo-link" data-open="pulpo">
-                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Octopus2.jpg/500px-Octopus2.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Octopus2.jpg/330px-Octopus2.jpg 330w, https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Octopus2.jpg/500px-Octopus2.jpg 500w, https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Octopus2.jpg/960px-Octopus2.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Octopus2.jpg/1280px-Octopus2.jpg 1280w" sizes="(min-width: 900px) 560px, 100vw" width="2704" height="2058" alt="Pulpo común con los brazos extendidos sobre el fondo marino" style="object-position: 50% 50%" loading="lazy">
+                        <img src="img/pulpo-600.webp" srcset="img/pulpo-300.webp 300w, img/pulpo-600.webp 600w, img/pulpo-900.webp 900w" sizes="(min-width: 961px) 680px, 92vw" width="2704" height="2058" alt="Pulpo común con los brazos extendidos sobre el fondo marino" loading="lazy" decoding="async">
                         <span>Pulpo</span>
                     </button>
                     <h3 data-i18n="curiosity.1.title">Un pulpo piensa con los brazos</h3>
@@ -228,7 +231,7 @@
                 </article>
                 <article class="note note-photo">
                     <button type="button" class="photo-link" data-open="ballena_azul">
-                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Anim1754_-_Flickr_-_NOAA_Photo_Library.jpg/500px-Anim1754_-_Flickr_-_NOAA_Photo_Library.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Anim1754_-_Flickr_-_NOAA_Photo_Library.jpg/330px-Anim1754_-_Flickr_-_NOAA_Photo_Library.jpg 330w, https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Anim1754_-_Flickr_-_NOAA_Photo_Library.jpg/500px-Anim1754_-_Flickr_-_NOAA_Photo_Library.jpg 500w, https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Anim1754_-_Flickr_-_NOAA_Photo_Library.jpg/960px-Anim1754_-_Flickr_-_NOAA_Photo_Library.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Anim1754_-_Flickr_-_NOAA_Photo_Library.jpg/1280px-Anim1754_-_Flickr_-_NOAA_Photo_Library.jpg 1280w" sizes="(min-width: 900px) 560px, 100vw" width="2600" height="1800" alt="Ballena azul en la superficie, vista desde el aire" style="object-position: 50% 50%" loading="lazy">
+                        <img src="img/ballena_azul-600.webp" srcset="img/ballena_azul-300.webp 300w, img/ballena_azul-600.webp 600w, img/ballena_azul-900.webp 900w" sizes="(min-width: 961px) 680px, 92vw" width="2600" height="1800" alt="Ballena azul en la superficie, vista desde el aire" loading="lazy" decoding="async">
                         <span>Ballena azul</span>
                     </button>
                     <h3 data-i18n="curiosity.3.title">Nada ha pesado más que la ballena azul</h3>
@@ -250,7 +253,7 @@
     <footer class="footer">
         <div>
             <p class="wordmark"><svg class="icon" aria-hidden="true"><use href="#i-paw"/></svg>Wildpedia</p>
-            <p data-i18n="footer.photos">Fotografías de Wikimedia Commons. Cada ficha indica autor y licencia.</p>
+            <p data-i18n="footer.photos">Fotografías de Wikimedia Commons, redimensionadas o recortadas. Cada ficha indica autor y licencia.</p>
         </div>
         <div>
             <h2 data-i18n="footer.contact">Contacto</h2>

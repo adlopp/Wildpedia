@@ -39,7 +39,8 @@ Los scripts se cargan con `defer` y en este orden: `i18n.js`, `animals.js`, `scr
 
 ## Convenciones
 
-- Fotos de Wikimedia Commons con autor y licencia obligatorios en `animals.js`. Comprobar siempre que la foto corresponde al animal. Usar solo los anchos de `THUMB_WIDTHS`: Wikimedia rechaza otros
+- Fotos de Wikimedia Commons con autor y licencia obligatorios en `animals.js`. Comprobar siempre que la foto corresponde al animal.
+- Fotos servidas en local, en WebP: `img/<clave>-300|600|900.webp` y `img/portada-<clave>-240|480.webp`. `path` en `animals.js` solo sirve para enlazar la ficha de Commons
 - Si una foto falla se oculta y queda el fondo plano de `--tint`
 - Cada `article.animal-card` y cada `.fav-btn` llevan `data-animal`, que es la clave en `animals`
 - Textos nuevos: clave en `es` y `en` de `i18n.js`, y `data-i18n` o `data-i18n-label` en el HTML. Los tests comproban que coinciden

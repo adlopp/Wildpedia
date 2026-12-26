@@ -33,6 +33,7 @@ styles.css      Styles, dark theme and responsive layout
 i18n.js         Interface copy in Spanish and English
 animals.js      Data for the 50 entries, with photo credits
 script.js       Catalog, search, filters, favorites and dialogs
+img/            Photos in WebP, three sizes per animal
 fonts/          Figtree typeface
 tests/          Tests with node --test and linkedom
 ```

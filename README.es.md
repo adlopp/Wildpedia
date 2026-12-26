@@ -33,6 +33,7 @@ styles.css      Estilos, tema oscuro y responsive
 i18n.js         Textos de interfaz en español e inglés
 animals.js      Datos de las 50 fichas y créditos de las fotos
 script.js       Catálogo, buscador, filtros, favoritos y diálogos
+img/            Fotos en WebP, tres tamaños por animal
 fonts/          Tipografía Figtree
 tests/          Tests con node --test y linkedom
 ```

@@ -5,11 +5,10 @@ const SESSION_KEY = 'wildpedia_session';
 const THEME_KEY = 'theme';
 const LEGACY_KEYS = { animalia_favorites: FAVORITES_KEY, animalia_lang: LANG_KEY };
 
-const THUMB_WIDTHS = [330, 500, 960, 1280, 1920];
-const MAX_ORIGINAL_WIDTH = 1300;
+const PHOTO_WIDTHS = [300, 600, 900];
 const MAX_SUGGESTIONS = 8;
-const CARD_SIZES = '300px';
-const DIALOG_SIZES = '(min-width: 760px) 560px, 100vw';
+const CARD_SIZES = '285px';
+const DIALOG_SIZES = '(min-width: 720px) 656px, 92vw';
 
 const $ = id => document.getElementById(id);
 
@@ -101,17 +100,11 @@ function toggleTheme() {
     updateThemeLabel();
 }
 
-function photoUrl(photo, width) {
-    const file = photo.path.split('/').pop();
-    return `${PHOTO_BASE}thumb/${photo.path}/${width}px-${file}`;
-}
-
 function photoHtml(key, sizes) {
     const { photo } = animals[key];
-    const sources = THUMB_WIDTHS.filter(w => w < photo.width).map(w => `${photoUrl(photo, w)} ${w}w`);
-    if (photo.width <= MAX_ORIGINAL_WIDTH) sources.push(`${PHOTO_BASE}${photo.path} ${photo.width}w`);
+    const sources = PHOTO_WIDTHS.map(width => `img/${key}-${width}.webp ${Math.min(width, photo.width)}w`);
     const focus = photo.focus ? ` style="object-position: ${photo.focus}"` : '';
-    return `<img src="${photoUrl(photo, 330)}" srcset="${sources.join(', ')}" sizes="${sizes}" width="${photo.width}" height="${photo.height}" alt="${animalText(key).alt}" loading="lazy" decoding="async"${focus}>`;
+    return `<img src="img/${key}-600.webp" srcset="${sources.join(', ')}" sizes="${sizes}" width="${photo.width}" height="${photo.height}" alt="${animalText(key).alt}" loading="lazy" decoding="async"${focus}>`;
 }
 
 function creditHtml(photo) {
@@ -272,7 +265,7 @@ function applyFilter() {
     });
 
     $('catalogo').classList.toggle('is-grid', Boolean(term) || filter !== 'all');
-    document.querySelectorAll('.carousel').forEach(updateArrows);
+    requestAnimationFrame(() => document.querySelectorAll('.carousel').forEach(updateArrows));
     $('searchEmpty').hidden = !term || total > 0;
     $('resultCount').textContent = `${total} ${t(total === 1 ? 'count.one' : 'count.many')}`;
 }
@@ -567,6 +560,13 @@ document.addEventListener('click', event => {
     if (opener) openModal(opener.dataset.open);
 
     if (!event.target.closest('.search-field')) closeSuggestions();
+    if (!event.target.closest('.masthead')) setMenu(false);
+});
+
+document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !siteMenu.classList.contains('open')) return;
+    setMenu(false);
+    menuToggle.focus();
 });
 
 document.querySelectorAll('dialog').forEach(dialog => {

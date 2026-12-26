@@ -1,5 +1,3 @@
-const PHOTO_BASE = 'https://upload.wikimedia.org/wikipedia/commons/';
-
 const animals = {
     leon: {
         category: 'mamiferos',

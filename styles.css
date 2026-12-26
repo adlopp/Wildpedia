@@ -170,7 +170,7 @@ h2 {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 24px;
+    gap: 8px;
     max-width: var(--page);
     height: 68px;
     margin: 0 auto;
@@ -194,6 +194,16 @@ h2 {
     stroke: none;
 }
 
+.site-menu {
+    display: flex;
+    flex: 1;
+    align-items: center;
+}
+
+.site-menu nav {
+    margin: 0 auto;
+}
+
 .nav-menu {
     display: flex;
     gap: 4px;
@@ -214,7 +224,7 @@ h2 {
     color: var(--accent-hover);
 }
 
-.tools {
+.tools, .menu-extra {
     display: flex;
     gap: 8px;
 }
@@ -1054,6 +1064,9 @@ figcaption a {
     bottom: 24px;
     left: 50%;
     z-index: 30;
+    width: max-content;
+    max-width: calc(100vw - 32px);
+    text-align: center;
     padding: 12px 24px;
     border-radius: 999px;
     background: var(--text);
@@ -1081,7 +1094,9 @@ figcaption a {
         top: calc(100% + 8px);
         right: var(--gutter);
         display: none;
-        min-width: 220px;
+        min-width: 240px;
+        max-height: calc(100dvh - 92px);
+        overflow-y: auto;
         padding: 10px;
         border: 1px solid var(--border);
         border-radius: var(--radius);
@@ -1095,6 +1110,32 @@ figcaption a {
 
     .nav-menu {
         flex-direction: column;
+    }
+
+    .nav-menu a {
+        padding: 11px 14px;
+    }
+
+    .menu-extra {
+        flex-direction: column;
+        margin-top: 8px;
+        padding-top: 10px;
+        border-top: 1px solid var(--border);
+    }
+
+    .menu-extra .round {
+        justify-content: flex-start;
+        gap: 10px;
+        height: 44px;
+        padding: 0 14px;
+        border: 0;
+        font-size: 1rem;
+    }
+
+    .menu-extra .round::after {
+        content: attr(aria-label);
+        color: var(--muted);
+        font-weight: 600;
     }
 
     .stats dl {
@@ -1124,21 +1165,56 @@ figcaption a {
     }
 
     .masthead-inner {
-        gap: 8px;
+        height: 62px;
     }
 
     .wordmark {
         gap: 6px;
-        font-size: 1.2rem;
+        font-size: 1.3rem;
     }
 
     .tools {
-        gap: 5px;
+        gap: 6px;
     }
 
-    .round {
-        min-width: 40px;
-        height: 40px;
+    .hero {
+        padding-top: 36px;
+    }
+
+    .hero-gallery {
+        margin-top: 32px;
+    }
+
+    .hero-gallery .photo-link span {
+        left: 6px;
+        bottom: 6px;
+        padding: 3px 9px;
+        font-size: 0.8125rem;
+    }
+
+    .catalog {
+        padding-top: 40px;
+    }
+
+    .category-section {
+        padding: 32px 0 8px;
+    }
+
+    .notes {
+        padding-bottom: 56px;
+    }
+
+    .note, .wiki-fact {
+        padding: 24px;
+    }
+
+    .note-photo {
+        padding: 12px 12px 24px;
+    }
+
+    .footer address a, .colophon a, .link-button {
+        display: inline-block;
+        padding: 8px 0;
     }
 
     .masthead #authName {
@@ -1220,6 +1296,31 @@ figcaption a {
 
     .entry dd {
         text-align: right;
+    }
+}
+
+@media (max-height: 500px) and (min-width: 560px) {
+    #modalBody {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #modalBody img {
+        max-height: none;
+    }
+
+    .entry {
+        padding-top: 48px;
+    }
+
+    .entry dl {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (hover: none) {
+    .photo-link:hover, .animal-card:hover, .animal-card:hover .card-image img {
+        transform: none;
     }
 }
 
