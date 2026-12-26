@@ -2,192 +2,276 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title data-i18n="page.title">Wildpedia - Enciclopedia de Animales</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title data-i18n="page.title">Wildpedia: guía ilustrada de 50 animales</title>
+    <meta name="description" content="Guía ilustrada de 50 mamíferos, aves, reptiles y animales acuáticos: dónde viven, qué comen y cuánto suelen vivir. En español e inglés.">
+    <link rel="canonical" href="https://adlopp.github.io/Wildpedia/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Wildpedia">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta property="og:title" content="Wildpedia: guía ilustrada de 50 animales">
+    <meta property="og:description" content="Mamíferos, aves, reptiles y animales acuáticos: dónde viven, qué comen y cuánto suelen vivir.">
+    <meta property="og:url" content="https://adlopp.github.io/Wildpedia/">
+    <meta property="og:image" content="https://adlopp.github.io/Wildpedia/og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Portada de Wildpedia con fotos de un zorro, flamencos, un león, un guacamayo y peces payaso">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#2d6a4f">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://upload.wikimedia.org">
+    <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="styles.css">
+    <script>
+        try {
+            if (localStorage.getItem('theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+        } catch {}
+    </script>
+    <script src="i18n.js" defer></script>
+    <script src="animals.js" defer></script>
+    <script src="script.js" defer></script>
 </head>
 <body>
-    <nav class="navbar">
-        <div class="nav-container">
-            <a href="#" class="nav-logo">🐾 Wildpedia</a>
-            <ul class="nav-menu">
-                <li><a href="#inicio" data-i18n="nav.inicio">Inicio</a></li>
-                <li><a href="#mamiferos" data-i18n="nav.mamiferos">Mamíferos</a></li>
-                <li><a href="#aves" data-i18n="nav.aves">Aves</a></li>
-                <li><a href="#reptiles" data-i18n="nav.reptiles">Reptiles</a></li>
-                <li><a href="#acuaticos" data-i18n="nav.acuaticos">Acuáticos</a></li>
-                <li><a href="#favorites-section" data-i18n="nav.favoritos">Favoritos</a></li>
-            </ul>
-            <div class="nav-actions">
-                <button class="lang-toggle" id="langToggle" aria-label="Switch language">🇬🇧</button>
-                <button class="random-btn" id="randomBtn" aria-label="Animal aleatorio" title="Animal aleatorio">🎲</button>
-                <button class="auth-btn" id="authBtn" aria-label="Iniciar sesión" title="Iniciar sesión">👤</button>
-                <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema">🌙</button>
-                <button class="menu-toggle" id="menuToggle" aria-label="Menú">☰</button>
-            </div>
-        </div>
-    </nav>
+    <svg class="sprite" aria-hidden="true">
+        <symbol id="i-paw" viewBox="0 0 24 24"><g fill="currentColor"><ellipse cx="4.800" cy="11" rx="2.100" ry="2.800"/><ellipse cx="9.300" cy="6.200" rx="2.200" ry="3"/><ellipse cx="14.700" cy="6.200" rx="2.200" ry="3"/><ellipse cx="19.200" cy="11" rx="2.100" ry="2.800"/><path d="M12 11.500c-3 0-6 3.200-6 6.200 0 2 1.500 3.100 3.200 3.100 1.100 0 1.800-.5 2.800-.5s1.700.5 2.800.5c1.700 0 3.200-1.100 3.200-3.100 0-3-3-6.200-6-6.200z"/></g></symbol>
+        <symbol id="i-dice" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 9h.01M15 9h.01M12 12h.01M9 15h.01M15 15h.01" stroke-width="2.500"/></symbol>
+        <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.500A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500z"/></symbol>
+        <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v1.500M12 19.500V21M3 12h1.500M19.500 12H21M5.600 5.600l1.100 1.100M17.300 17.300l1.100 1.100M18.400 5.600l-1.100 1.100M6.700 17.300l-1.100 1.100"/></symbol>
+        <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.500" r="3.500"/><path d="M5 20c.6-3.600 3.400-5.500 7-5.500s6.400 1.900 7 5.500"/></symbol>
+        <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+        <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/></symbol>
+        <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+        <symbol id="i-prev" viewBox="0 0 24 24"><path d="m14.500 6-6 6 6 6"/></symbol>
+        <symbol id="i-next" viewBox="0 0 24 24"><path d="m9.500 6 6 6-6 6"/></symbol>
+        <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20 4.700 12.700a4.800 4.800 0 0 1 6.800-6.800l.5.5.5-.5a4.800 4.800 0 0 1 6.800 6.800z"/></symbol>
+        <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 5 13.500h6L10 21l8-10.500h-6z"/></symbol>
+        <symbol id="i-loop" viewBox="0 0 24 24"><path d="M19.500 12a7.500 7.500 0 1 1-2.200-5.300L20 9.300M20 4.500v4.800h-4.800"/></symbol>
+    </svg>
+    <a class="skip-link" href="#catalogo" data-i18n="skip">Saltar al catálogo</a>
 
-    <header id="inicio" class="hero">
-        <div class="hero-content">
-            <h1 data-i18n="hero.title">Descubre el Reino Animal</h1>
-            <p data-i18n="hero.desc">Explora la fascinante diversidad de especies que habitan nuestro planeta. Desde los majestuosos mamíferos hasta los coloridos habitantes del océano.</p>
-            <div class="search-container">
-                <input type="text" id="searchInput" class="search-input" data-i18n="search.placeholder" placeholder="Buscar animal por nombre…" autocomplete="off">
-                <span class="search-icon">🔍</span>
-                <button class="search-clear" id="searchClear" aria-label="Limpiar búsqueda">✕</button>
-                <ul class="search-suggestions" id="searchSuggestions"></ul>
+    <header class="masthead">
+        <div class="masthead-inner">
+            <a href="#inicio" class="wordmark"><svg class="icon" aria-hidden="true"><use href="#i-paw"/></svg>Wildpedia</a>
+            <nav class="site-menu" id="siteMenu" data-i18n-label="nav.label" aria-label="Secciones">
+                <ul class="nav-menu">
+                    <li><a href="#mamiferos" data-i18n="nav.mamiferos">Mamíferos</a></li>
+                    <li><a href="#aves" data-i18n="nav.aves">Aves</a></li>
+                    <li><a href="#reptiles" data-i18n="nav.reptiles">Reptiles</a></li>
+                    <li><a href="#acuaticos" data-i18n="nav.acuaticos">Acuáticos</a></li>
+                    <li><a href="#favorites-section" data-i18n="nav.favoritos">Favoritos</a></li>
+                </ul>
+            </nav>
+            <div class="tools">
+                <button type="button" class="round" id="langToggle" lang="en" aria-label="English">EN</button>
+                <button type="button" class="round" id="randomBtn" data-i18n-label="tools.random" aria-label="Animal al azar"><svg class="icon" aria-hidden="true"><use href="#i-dice"/></svg></button>
+                <button type="button" class="round" id="themeToggle" aria-label="Modo oscuro"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg></button>
+                <button type="button" class="round" id="authBtn" aria-label="Iniciar sesión"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg><span id="authName"></span></button>
+                <button type="button" class="round menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="siteMenu" data-i18n-label="nav.menu" aria-label="Menú"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
             </div>
         </div>
     </header>
 
     <main>
-        <section class="stats">
-            <div class="stat-card">
-                <span class="stat-number" data-target="1500000">0</span>
-                <span class="stat-label" data-i18n="stat.species">Especies conocidas</span>
+        <section id="inicio" class="hero">
+            <div class="hero-text">
+                <h1 data-i18n="hero.title">Descubre el reino animal</h1>
+                <p data-i18n="hero.desc">Cincuenta animales, del gecko a la ballena azul: dónde viven, qué comen y cuánto suelen vivir.</p>
+                <div class="search" role="search">
+                    <label class="visually-hidden" for="searchInput" data-i18n="search.label">Buscar por nombre común o científico</label>
+                    <div class="search-field">
+                        <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+                        <input type="text" id="searchInput" role="combobox" aria-expanded="false" aria-controls="searchSuggestions" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Busca un animal…" data-i18n-placeholder="search.placeholder">
+                        <button type="button" id="searchClear" data-i18n-label="search.clear" aria-label="Borrar" hidden><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+                        <ul class="search-suggestions" id="searchSuggestions" role="listbox" data-i18n-label="search.suggestions" aria-label="Sugerencias" hidden></ul>
+                    </div>
+                </div>
             </div>
-            <div class="stat-card">
-                <span class="stat-number" data-target="66">0</span>
-                <span class="stat-label" data-i18n="stat.years">Millones de años</span>
-            </div>
-            <div class="stat-card">
-                <span class="stat-number" data-target="5">0</span>
-                <span class="stat-label" data-i18n="stat.classes">Clases principales</span>
-            </div>
-            <div class="stat-card">
-                <span class="stat-number" data-target="70">0</span>
-                <span class="stat-label" data-i18n="stat.water">% del planeta agua</span>
+            <div class="hero-gallery">
+                    <button type="button" class="photo-link" data-open="zorro">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Portrait_of_a_red_fox_in_Rautas_fj%C3%A4llurskog_%284%C3%973%29.jpg/500px-Portrait_of_a_red_fox_in_Rautas_fj%C3%A4llurskog_%284%C3%973%29.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Portrait_of_a_red_fox_in_Rautas_fj%C3%A4llurskog_%284%C3%973%29.jpg/330px-Portrait_of_a_red_fox_in_Rautas_fj%C3%A4llurskog_%284%C3%973%29.jpg 330w, https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Portrait_of_a_red_fox_in_Rautas_fj%C3%A4llurskog_%284%C3%973%29.jpg/500px-Portrait_of_a_red_fox_in_Rautas_fj%C3%A4llurskog_%284%C3%973%29.jpg 500w, https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Portrait_of_a_red_fox_in_Rautas_fj%C3%A4llurskog_%284%C3%973%29.jpg/960px-Portrait_of_a_red_fox_in_Rautas_fj%C3%A4llurskog_%284%C3%973%29.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Portrait_of_a_red_fox_in_Rautas_fj%C3%A4llurskog_%284%C3%973%29.jpg/1280px-Portrait_of_a_red_fox_in_Rautas_fj%C3%A4llurskog_%284%C3%973%29.jpg 1280w" sizes="(min-width: 641px) 500px, 340px" width="3840" height="2880" alt="Zorro rojo de pie sobre la nieve" style="object-position: 78% 50%" >
+                        <span>Zorro</span>
+                    </button>
+                    <button type="button" class="photo-link" data-open="flamenco">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/010_Greater_flamingos_male_and_female_in_the_Camargue_during_mating_season_Photo_by_Giles_Laurent.jpg/500px-010_Greater_flamingos_male_and_female_in_the_Camargue_during_mating_season_Photo_by_Giles_Laurent.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/010_Greater_flamingos_male_and_female_in_the_Camargue_during_mating_season_Photo_by_Giles_Laurent.jpg/330px-010_Greater_flamingos_male_and_female_in_the_Camargue_during_mating_season_Photo_by_Giles_Laurent.jpg 330w, https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/010_Greater_flamingos_male_and_female_in_the_Camargue_during_mating_season_Photo_by_Giles_Laurent.jpg/500px-010_Greater_flamingos_male_and_female_in_the_Camargue_during_mating_season_Photo_by_Giles_Laurent.jpg 500w, https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/010_Greater_flamingos_male_and_female_in_the_Camargue_during_mating_season_Photo_by_Giles_Laurent.jpg/960px-010_Greater_flamingos_male_and_female_in_the_Camargue_during_mating_season_Photo_by_Giles_Laurent.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/010_Greater_flamingos_male_and_female_in_the_Camargue_during_mating_season_Photo_by_Giles_Laurent.jpg/1280px-010_Greater_flamingos_male_and_female_in_the_Camargue_during_mating_season_Photo_by_Giles_Laurent.jpg 1280w" sizes="(min-width: 641px) 500px, 340px" width="6429" height="4286" alt="Pareja de flamencos frente a frente en aguas poco profundas" style="object-position: 50% 50%" >
+                        <span>Flamenco</span>
+                    </button>
+                    <button type="button" class="photo-link" data-open="leon">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/020_The_lion_king_Snyggve_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg/500px-020_The_lion_king_Snyggve_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/020_The_lion_king_Snyggve_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg/330px-020_The_lion_king_Snyggve_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg 330w, https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/020_The_lion_king_Snyggve_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg/500px-020_The_lion_king_Snyggve_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg 500w, https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/020_The_lion_king_Snyggve_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg/960px-020_The_lion_king_Snyggve_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/020_The_lion_king_Snyggve_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg/1280px-020_The_lion_king_Snyggve_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg 1280w" sizes="(min-width: 641px) 500px, 340px" width="5168" height="3448" alt="León macho de melena oscura tumbado sobre una roca" style="object-position: 36% 50%" fetchpriority="high">
+                        <span>León</span>
+                    </button>
+                    <button type="button" class="photo-link" data-open="loro">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Scarlet_macaw_%28Ara_macao_cyanopterus%29_Copan.jpg/500px-Scarlet_macaw_%28Ara_macao_cyanopterus%29_Copan.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Scarlet_macaw_%28Ara_macao_cyanopterus%29_Copan.jpg/330px-Scarlet_macaw_%28Ara_macao_cyanopterus%29_Copan.jpg 330w, https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Scarlet_macaw_%28Ara_macao_cyanopterus%29_Copan.jpg/500px-Scarlet_macaw_%28Ara_macao_cyanopterus%29_Copan.jpg 500w, https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Scarlet_macaw_%28Ara_macao_cyanopterus%29_Copan.jpg/960px-Scarlet_macaw_%28Ara_macao_cyanopterus%29_Copan.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Scarlet_macaw_%28Ara_macao_cyanopterus%29_Copan.jpg/1280px-Scarlet_macaw_%28Ara_macao_cyanopterus%29_Copan.jpg 1280w" sizes="(min-width: 641px) 500px, 340px" width="5435" height="3623" alt="Guacamayo rojo posado entre las ramas de un árbol" style="object-position: 36% 50%" >
+                        <span>Loro</span>
+                    </button>
+                    <button type="button" class="photo-link" data-open="pezPayaso">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Amphiprion_ocellaris_%28Clown_anemonefish%29_by_Nick_Hobgood.jpg/500px-Amphiprion_ocellaris_%28Clown_anemonefish%29_by_Nick_Hobgood.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Amphiprion_ocellaris_%28Clown_anemonefish%29_by_Nick_Hobgood.jpg/330px-Amphiprion_ocellaris_%28Clown_anemonefish%29_by_Nick_Hobgood.jpg 330w, https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Amphiprion_ocellaris_%28Clown_anemonefish%29_by_Nick_Hobgood.jpg/500px-Amphiprion_ocellaris_%28Clown_anemonefish%29_by_Nick_Hobgood.jpg 500w, https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Amphiprion_ocellaris_%28Clown_anemonefish%29_by_Nick_Hobgood.jpg/960px-Amphiprion_ocellaris_%28Clown_anemonefish%29_by_Nick_Hobgood.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Amphiprion_ocellaris_%28Clown_anemonefish%29_by_Nick_Hobgood.jpg/1280px-Amphiprion_ocellaris_%28Clown_anemonefish%29_by_Nick_Hobgood.jpg 1280w" sizes="(min-width: 641px) 500px, 340px" width="2200" height="1499" alt="Tres peces payaso entre los tentáculos de una anémona" style="object-position: 62% 50%" >
+                        <span>Pez payaso</span>
+                    </button>
             </div>
         </section>
 
-        <div class="filter-bar">
-            <button class="filter-pill active" data-filter="all" data-i18n="filter.all">Todos</button>
-            <button class="filter-pill" data-filter="mamiferos" data-i18n="filter.mamiferos">🐘 Mamíferos</button>
-            <button class="filter-pill" data-filter="aves" data-i18n="filter.aves">🦅 Aves</button>
-            <button class="filter-pill" data-filter="reptiles" data-i18n="filter.reptiles">🦎 Reptiles</button>
-            <button class="filter-pill" data-filter="acuaticos" data-i18n="filter.acuaticos">🐟 Acuáticos</button>
-            <button class="filter-pill" data-filter="favorites" data-i18n="filter.favoritos">❤️ Favoritos</button>
+        <section class="stats" data-i18n-label="figures.title" aria-label="En cifras">
+            <dl>
+                <div><dt data-i18n="figures.species">especies animales descritas, aproximadamente</dt><dd data-i18n="figures.species.value">1,5 millones</dd></div>
+                <div><dt data-i18n="figures.years">de años desde la extinción de los grandes dinosaurios</dt><dd data-i18n="figures.years.value">66 millones</dd></div>
+                <div><dt data-i18n="figures.classes">grupos clásicos de vertebrados: mamíferos, aves, reptiles, anfibios y peces</dt><dd>5</dd></div>
+                <div><dt data-i18n="figures.water">de la superficie terrestre está cubierta de agua</dt><dd data-i18n="figures.water.value">70 %</dd></div>
+            </dl>
+        </section>
+
+        <div id="catalogo" class="catalog" tabindex="-1">
+            <div class="filter-bar" role="group" data-i18n-label="filter.label" aria-label="Filtrar el catálogo">
+                <button type="button" class="filter" data-filter="all" aria-pressed="true" data-i18n="filter.all">Todos</button>
+                <button type="button" class="filter" data-filter="mamiferos" aria-pressed="false" data-i18n="nav.mamiferos">Mamíferos</button>
+                <button type="button" class="filter" data-filter="aves" aria-pressed="false" data-i18n="nav.aves">Aves</button>
+                <button type="button" class="filter" data-filter="reptiles" aria-pressed="false" data-i18n="nav.reptiles">Reptiles</button>
+                <button type="button" class="filter" data-filter="acuaticos" aria-pressed="false" data-i18n="nav.acuaticos">Acuáticos</button>
+                <button type="button" class="filter" data-filter="favorites" aria-pressed="false" data-i18n="nav.favoritos">Favoritos</button>
+                <p class="result-count" id="resultCount" role="status"></p>
+            </div>
+
+            <noscript><p class="notice">El catálogo necesita JavaScript para mostrarse.</p></noscript>
+            <p class="notice" id="searchEmpty" data-i18n="search.empty" hidden>Ningún animal de la guía coincide con esa búsqueda.</p>
+
+            <section id="mamiferos" class="category-section" data-category="mamiferos" aria-labelledby="mamiferos-title">
+                <div class="section-head">
+                    <div>
+                        <h2 id="mamiferos-title" data-i18n="nav.mamiferos">Mamíferos</h2>
+                        <p data-i18n="section.mamiferos.desc">Vertebrados de sangre caliente, con pelo y glándulas mamarias con las que alimentan a sus crías.</p>
+                    </div>
+                    <div class="arrows">
+                        <button type="button" class="round" data-scroll="-1" data-i18n-label="carousel.prev" aria-label="Anteriores"><svg class="icon" aria-hidden="true"><use href="#i-prev"/></svg></button>
+                        <button type="button" class="round" data-scroll="1" data-i18n-label="carousel.next" aria-label="Siguientes"><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></button>
+                    </div>
+                </div>
+                <div class="card-grid carousel"></div>
+            </section>
+
+            <section id="aves" class="category-section" data-category="aves" aria-labelledby="aves-title">
+                <div class="section-head">
+                    <div>
+                        <h2 id="aves-title" data-i18n="nav.aves">Aves</h2>
+                        <p data-i18n="section.aves.desc">Vertebrados con plumas, alas y pico que ponen huevos. Casi todas vuelan; el pingüino y el avestruz, no.</p>
+                    </div>
+                    <div class="arrows">
+                        <button type="button" class="round" data-scroll="-1" data-i18n-label="carousel.prev" aria-label="Anteriores"><svg class="icon" aria-hidden="true"><use href="#i-prev"/></svg></button>
+                        <button type="button" class="round" data-scroll="1" data-i18n-label="carousel.next" aria-label="Siguientes"><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></button>
+                    </div>
+                </div>
+                <div class="card-grid carousel"></div>
+            </section>
+
+            <section id="reptiles" class="category-section" data-category="reptiles" aria-labelledby="reptiles-title">
+                <div class="section-head">
+                    <div>
+                        <h2 id="reptiles-title" data-i18n="nav.reptiles">Reptiles</h2>
+                        <p data-i18n="section.reptiles.desc">Vertebrados de sangre fría, cubiertos de escamas, que respiran por pulmones incluso cuando viven en el agua.</p>
+                    </div>
+                    <div class="arrows">
+                        <button type="button" class="round" data-scroll="-1" data-i18n-label="carousel.prev" aria-label="Anteriores"><svg class="icon" aria-hidden="true"><use href="#i-prev"/></svg></button>
+                        <button type="button" class="round" data-scroll="1" data-i18n-label="carousel.next" aria-label="Siguientes"><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></button>
+                    </div>
+                </div>
+                <div class="card-grid carousel"></div>
+            </section>
+
+            <section id="acuaticos" class="category-section" data-category="acuaticos" aria-labelledby="acuaticos-title">
+                <div class="section-head">
+                    <div>
+                        <h2 id="acuaticos-title" data-i18n="nav.acuaticos">Acuáticos</h2>
+                        <p data-i18n="section.acuaticos.desc">Aquí manda el hábitat, no el parentesco: peces, moluscos y crustáceos comparten sección con mamíferos como el delfín, la orca y la ballena azul.</p>
+                    </div>
+                    <div class="arrows">
+                        <button type="button" class="round" data-scroll="-1" data-i18n-label="carousel.prev" aria-label="Anteriores"><svg class="icon" aria-hidden="true"><use href="#i-prev"/></svg></button>
+                        <button type="button" class="round" data-scroll="1" data-i18n-label="carousel.next" aria-label="Siguientes"><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></button>
+                    </div>
+                </div>
+                <div class="card-grid carousel"></div>
+            </section>
+
+            <section id="favorites-section" class="category-section" data-category="favorites" aria-labelledby="favorites-title">
+                <div class="section-head">
+                    <div>
+                        <h2 id="favorites-title" tabindex="-1" data-i18n="section.favoritos.title">Tus favoritos</h2>
+                        <p data-i18n="section.favoritos.desc">Los animales que marques con el corazón se guardan aquí, en este navegador.</p>
+                    </div>
+                </div>
+                <div class="card-grid" id="favoritesGrid"></div>
+                <div class="empty-favs" id="emptyFavs">
+                    <p id="emptyFavsText"></p>
+                    <button type="button" class="button" id="emptyFavsLogin" data-i18n="auth.login.title">Iniciar sesión</button>
+                </div>
+            </section>
         </div>
 
-        <div class="search-empty" id="searchEmpty" style="display:none">
-            <p data-i18n="search.empty">No se encontraron animales con ese nombre.</p>
-        </div>
-
-        <section id="mamiferos" class="category-section" data-category="mamiferos">
-            <h2 data-i18n="section.mamiferos.title">🐘 Mamíferos</h2>
-            <p class="category-desc" data-i18n="section.mamiferos.desc">Animales vertebrados que se caracterizan por tener glándulas mamarias, pelo en el cuerpo y ser de sangre caliente.</p>
-            <div class="card-grid"></div>
-        </section>
-
-        <section id="aves" class="category-section" data-category="aves">
-            <h2 data-i18n="section.aves.title">🦅 Aves</h2>
-            <p class="category-desc" data-i18n="section.aves.desc">Animales vertebrados con plumas, alas y pico, que ponen huevos y normalmente pueden volar.</p>
-            <div class="card-grid"></div>
-        </section>
-
-        <section id="reptiles" class="category-section" data-category="reptiles">
-            <h2 data-i18n="section.reptiles.title">🦎 Reptiles</h2>
-            <p class="category-desc" data-i18n="section.reptiles.desc">Animales vertebrados de sangre fría, cubiertos de escamas, que respiran por pulmones y se arrastran.</p>
-            <div class="card-grid"></div>
-        </section>
-
-        <section id="acuaticos" class="category-section" data-category="acuaticos">
-            <h2 data-i18n="section.acuaticos.title">🐟 Acuáticos</h2>
-            <p class="category-desc" data-i18n="section.acuaticos.desc">Criaturas fascinantes que habitan en los océanos, ríos y lagos de todo el mundo.</p>
-            <div class="card-grid"></div>
-        </section>
-
-        <section id="favorites-section" class="category-section" data-category="favorites">
-            <h2 data-i18n="section.favoritos.title">❤️ Tus Favoritos</h2>
-            <p class="category-desc" data-i18n="section.favoritos.desc">Los animales que has marcado como favoritos. Haz clic en el corazón de cualquier tarjeta para guardarlos aquí.</p>
-            <div class="card-grid" id="favoritesGrid"></div>
-            <div class="empty-favs" id="emptyFavs">
-                <p data-i18n="section.favoritos.empty">No tienes favoritos aún. Explora y marca los que más te gusten.</p>
+        <section class="notes" aria-labelledby="notes-title">
+            <h2 id="notes-title" data-i18n="curiosity.title">Curiosidades del reino animal</h2>
+            <div class="bento">
+                <article class="note note-photo">
+                    <button type="button" class="photo-link" data-open="pulpo">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Octopus2.jpg/500px-Octopus2.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Octopus2.jpg/330px-Octopus2.jpg 330w, https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Octopus2.jpg/500px-Octopus2.jpg 500w, https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Octopus2.jpg/960px-Octopus2.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Octopus2.jpg/1280px-Octopus2.jpg 1280w" sizes="(min-width: 900px) 560px, 100vw" width="2704" height="2058" alt="Pulpo común con los brazos extendidos sobre el fondo marino" style="object-position: 50% 50%" loading="lazy">
+                        <span>Pulpo</span>
+                    </button>
+                    <h3 data-i18n="curiosity.1.title">Un pulpo piensa con los brazos</h3>
+                    <p data-i18n="curiosity.1.desc">Suele decirse que tiene nueve cerebros: uno central y un centro nervioso en cada brazo, que le permite moverse de forma casi independiente.</p>
+                </article>
+                <article class="note note-solid">
+                    <svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg>
+                    <h3 data-i18n="curiosity.2.title">El guepardo acelera como un deportivo</h3>
+                    <p data-i18n="curiosity.2.desc">Pasa de cero a unos 100 km/h en alrededor de tres segundos. Es el animal terrestre más rápido, aunque solo aguanta ese ritmo en carreras cortas.</p>
+                </article>
+                <article class="note note-tint">
+                    <svg class="icon" aria-hidden="true"><use href="#i-loop"/></svg>
+                    <h3 data-i18n="curiosity.4.title">Una medusa que vuelve a empezar</h3>
+                    <p><i lang="la">Turritopsis dohrnii</i> <span data-i18n="curiosity.4.desc">puede revertir su ciclo de vida y regresar a la fase de pólipo. Por eso se la llama «biológicamente inmortal».</span></p>
+                </article>
+                <article class="note note-photo">
+                    <button type="button" class="photo-link" data-open="ballena_azul">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Anim1754_-_Flickr_-_NOAA_Photo_Library.jpg/500px-Anim1754_-_Flickr_-_NOAA_Photo_Library.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Anim1754_-_Flickr_-_NOAA_Photo_Library.jpg/330px-Anim1754_-_Flickr_-_NOAA_Photo_Library.jpg 330w, https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Anim1754_-_Flickr_-_NOAA_Photo_Library.jpg/500px-Anim1754_-_Flickr_-_NOAA_Photo_Library.jpg 500w, https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Anim1754_-_Flickr_-_NOAA_Photo_Library.jpg/960px-Anim1754_-_Flickr_-_NOAA_Photo_Library.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Anim1754_-_Flickr_-_NOAA_Photo_Library.jpg/1280px-Anim1754_-_Flickr_-_NOAA_Photo_Library.jpg 1280w" sizes="(min-width: 900px) 560px, 100vw" width="2600" height="1800" alt="Ballena azul en la superficie, vista desde el aire" style="object-position: 50% 50%" loading="lazy">
+                        <span>Ballena azul</span>
+                    </button>
+                    <h3 data-i18n="curiosity.3.title">Nada ha pesado más que la ballena azul</h3>
+                    <p data-i18n="curiosity.3.desc">Se la considera el animal más grande que ha existido, por delante incluso de los mayores dinosaurios conocidos.</p>
+                </article>
             </div>
-        </section>
-
-        <section class="curiosidades">
-            <h2 data-i18n="curiosity.title">📚 Curiosidades del Reino Animal</h2>
-            <div class="curiosity-grid">
-                <div class="curiosity-card">
-                    <div class="curiosity-icon">🧠</div>
-                    <h3 data-i18n="curiosity.1.title">Inteligencia Animal</h3>
-                    <p data-i18n="curiosity.1.desc">Los pulpos tienen 9 cerebros: uno central y uno en cada brazo, permitiendo que cada tentáculo actúe de forma semi-independiente.</p>
+            <div class="wiki-fact">
+                <div class="wiki-fact-head">
+                    <h3 data-i18n="wiki.label">Un animal al azar, según Wikipedia</h3>
+                    <button type="button" class="button" id="wikiFactBtn" data-i18n="wiki.btn">Traer un artículo</button>
                 </div>
-                <div class="curiosity-card">
-                    <div class="curiosity-icon">🏃</div>
-                    <h3 data-i18n="curiosity.2.title">Velocidad Increíble</h3>
-                    <p data-i18n="curiosity.2.desc">El guepardo puede alcanzar los 120 km/h en solo 3 segundos, más rápido que la mayoría de los autos deportivos.</p>
+                <div class="wiki-fact-body" id="wikiFactBody" aria-live="polite">
+                    <p data-i18n="wiki.placeholder">Aquí aparecerá el comienzo de un artículo sobre uno de los animales de la guía.</p>
                 </div>
-                <div class="curiosity-card">
-                    <div class="curiosity-icon">🌊</div>
-                    <h3 data-i18n="curiosity.3.title">El Animal Más Grande</h3>
-                    <p data-i18n="curiosity.3.desc">La ballena azul es el animal más grande que jamás haya existido, superando incluso a los dinosaurios más grandes.</p>
-                </div>
-                <div class="curiosity-card">
-                    <div class="curiosity-icon">🔄</div>
-                    <h3 data-i18n="curiosity.4.title">Inmortalidad Biológica</h3>
-                    <p data-i18n="curiosity.4.desc">La medusa Turritopsis dohrnii es considerada "biológicamente inmortal" al poder revertir su ciclo de vida.</p>
-                </div>
-            </div>
-            <div class="wiki-fact" id="wikiFact">
-                <div class="wiki-fact-header">
-                    <span class="wiki-fact-icon">🌐</span>
-                    <span data-i18n="wiki.label">Dato curioso de Wikipedia</span>
-                </div>
-                <div class="wiki-fact-body" id="wikiFactBody">
-                    <p class="wiki-fact-placeholder" data-i18n="wiki.placeholder">Haz clic para obtener un dato curioso aleatorio sobre animales.</p>
-                </div>
-                <button class="wiki-fact-btn" id="wikiFactBtn" data-i18n="wiki.btn">🎲 Nuevo dato</button>
             </div>
         </section>
     </main>
 
     <footer class="footer">
-        <div class="footer-content">
-            <div class="footer-brand">
-                <h3>🐾 Wildpedia</h3>
-                <p data-i18n="footer.desc">Explorando la diversidad de la vida en la Tierra.</p>
-            </div>
-            <div class="footer-links">
-                <h4 data-i18n="footer.categories">Categorías</h4>
-                <ul>
-                    <li><a href="#mamiferos" data-i18n="nav.mamiferos">Mamíferos</a></li>
-                    <li><a href="#aves" data-i18n="nav.aves">Aves</a></li>
-                    <li><a href="#reptiles" data-i18n="nav.reptiles">Reptiles</a></li>
-                    <li><a href="#acuaticos" data-i18n="nav.acuaticos">Acuáticos</a></li>
-                </ul>
-            </div>
-            <div class="footer-contact">
-                <h4 data-i18n="footer.contact">Contacto</h4>
-                <ul>
-                    <li><a href="mailto:adlopezpe@gmail.com">adlopezpe@gmail.com</a></li>
-                    <li><a href="tel:+34625890482">+34 625 89 04 82</a></li>
-                </ul>
-            </div>
-            <div class="footer-bottom">
-                <p data-i18n="footer.copyright">&copy; 2026 Wildpedia. Hecho con ❤️ por <a href="https://github.com/adlopp" target="_blank" rel="noopener">@adlopp</a> para los amantes de la naturaleza.</p>
-            </div>
+        <div>
+            <p class="wordmark"><svg class="icon" aria-hidden="true"><use href="#i-paw"/></svg>Wildpedia</p>
+            <p data-i18n="footer.photos">Fotografías de Wikimedia Commons. Cada ficha indica autor y licencia.</p>
         </div>
+        <div>
+            <h2 data-i18n="footer.contact">Contacto</h2>
+            <address>
+                <a href="mailto:adlopezpe@gmail.com">adlopezpe@gmail.com</a>
+                <a href="tel:+34625890482">+34&nbsp;625&nbsp;89&nbsp;04&nbsp;82</a>
+            </address>
+        </div>
+        <p class="colophon">© 2026 Wildpedia. <span data-i18n="footer.by">Un proyecto de</span> <a href="https://github.com/adlopp" rel="author">@adlopp</a></p>
     </footer>
 
-    <div class="modal" id="animalModal">
-        <div class="modal-content">
-            <button class="modal-close" id="modalClose">&times;</button>
-            <div id="modalBody"></div>
-        </div>
-    </div>
+    <dialog class="dialog dialog-animal" id="animalModal" aria-labelledby="animalModalTitle">
+        <button type="button" class="dialog-close round" data-close data-i18n-label="dialog.close" aria-label="Cerrar"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+        <div id="modalBody"></div>
+    </dialog>
 
-    <div class="modal" id="authModal">
-        <div class="modal-content" style="max-width:420px">
-            <button class="modal-close" id="authModalClose">&times;</button>
-            <div id="authModalBody"></div>
-        </div>
-    </div>
+    <dialog class="dialog dialog-auth" id="authModal" aria-labelledby="authModalTitle">
+        <button type="button" class="dialog-close round" data-close data-i18n-label="dialog.close" aria-label="Cerrar"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+        <div id="authModalBody"></div>
+    </dialog>
 
-    <div class="toast" id="toast"></div>
-
-    <script src="script.js"></script>
+    <div class="toast" id="toast" role="status"></div>
 </body>
 </html>

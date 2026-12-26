@@ -1,86 +1,50 @@
-[🇬🇧 English](README.md) | [🇪🇸 Español](README.es.md)
+[English](README.md) | [Español](README.es.md)
 
-# 🐾 Wildpedia — Enciclopedia de Animales
+# Wildpedia
 
-Explorador visual del reino animal con buscador, filtros, favoritos y modo oscuro.  
-Proyecto frontend **vanilla** (sin frameworks, sin build tools).
+Guía ilustrada de 50 animales: mamíferos, aves, reptiles y fauna acuática. Hecha con HTML, CSS y JavaScript, sin frameworks ni proceso de compilación.
 
-## ✨ Características
+**Web:** [adlopp.github.io/Wildpedia](https://adlopp.github.io/Wildpedia/)
 
-| Funcionalidad | Detalle |
-|---|---|
-| 🔍 **Buscador en tiempo real** | Filtra 16 animales por nombre, sugerencias con orden por relevancia |
-| 🏷️ **Filtros por categoría** | Mamíferos, Aves, Reptiles, Acuáticos + Favoritos |
-| ❤️ **Favoritos persistentes** | Guarda en localStorage, requiere inicio de sesión, sección dedicada |
-| 🌙 **Modo oscuro** | Persiste en localStorage |
-| 🌐 **Idioma ES/EN** | Traducción completa, persiste en localStorage |
-| 🎲 **Animal aleatorio** | Modal sorpresa con un clic |
-| 📱 **Responsive** | 3 breakpoints: desktop, tablet, móvil |
-| 🎬 **Animaciones** | Fade-in con IntersectionObserver, contadores animados |
-| 🔐 **Login demo** | Registro/inicio de sesión con validación, sesión en localStorage |
-| 👁️ **Toggle contraseña** | Botón mostrar/ocultar en campos de contraseña |
-| 🗑️ **Gestión de cuenta** | Cerrar sesión y eliminar cuenta (con reingreso de contraseña) |
-| 🔄 **Carrusel** | Flechas ◀ ▶ para deslizar tarjetas por categoría |
-| 🎯 **Sin resultados** | Mensaje amigable cuando no hay coincidencias en búsqueda |
-| 🌍 **Footer de contacto** | Email y teléfono en el pie de página |
+## Qué incluye
 
-## 🚀 Vista previa
+- Buscador por nombre común o científico, sin distinguir tildes, con sugerencias manejables con teclado.
+- Filtros por categoría y sección de favoritos.
+- Ficha de cada animal con hábitat, dieta, esperanza de vida, enlace a Wikipedia y crédito de la foto.
+- Español e inglés, modo claro y oscuro.
+- Animal al azar y artículo al azar de Wikipedia.
+- Cuenta de demostración para guardar favoritos.
 
-🌐 **Web:** [https://adlopp.github.io/Wildpedia/](https://adlopp.github.io/Wildpedia/)
+Los datos se guardan en el `localStorage` del navegador. **La cuenta es una demostración: la contraseña se guarda sin cifrar.** No uses una real.
 
-O abre directo en el navegador:
-
-```sh
-explorer.exe index.html        # Windows (WSL)
-open index.html                # macOS
-xdg-open index.html            # Linux
-```
-
-O con servidor local:
+## Verla en local
 
 ```sh
 npx serve .
 ```
 
-## 🗂️ Estructura
+También puedes abrir `index.html` directamente en el navegador.
+
+## Estructura
 
 ```
-├── index.html       # HTML semántico con data-i18n
-├── styles.css       # CSS variables, modo oscuro, responsive
-├── script.js        # Lógica: buscador, filtros, favoritos, i18n, modal
-├── tests/           # Tests con Node test runner + linkedom
-│   ├── helpers.js   # DOM setup (linkedom), mocks
-│   ├── i18n.test.js
-│   ├── favorites.test.js
-│   ├── search.test.js
-│   └── theme.test.js
-├── package.json
-└── AGENTS.md        # Instrucciones para OpenCode
+index.html      Estructura, metadatos y textos en español
+styles.css      Estilos, tema oscuro y responsive
+i18n.js         Textos de interfaz en español e inglés
+animals.js      Datos de las 50 fichas y créditos de las fotos
+script.js       Catálogo, buscador, filtros, favoritos y diálogos
+fonts/          Tipografía Figtree
+tests/          Tests con node --test y linkedom
 ```
 
-> Todos los datos (favoritos, tema, idioma, usuarios) se guardan en el `localStorage` del navegador.  
-> El registro / inicio de sesión es solo del lado del cliente (demo). No se envía nada a ningún servidor.
-
-## 🧠 Lo que demuestra
-
-- **Manipulación del DOM** — creación dinámica de modales, clonado de nodos
-- **Eventos** — delegación, propagación, formularios en tiempo real
-- **APIs del navegador** — `localStorage`, `IntersectionObserver`, `requestAnimationFrame`
-- **CSS moderno** — variables, `backdrop-filter`, `object-fit`, transiciones
-- **Patrón i18n** — objeto de traducciones con fallback
-- **UX** — feedback visual (toast), estados vacíos, persistencia de preferencias
-
-## 📦 Stack
-
-`HTML5` · `CSS3` · `JavaScript (ES6+)` · Tests: `node --test` + `linkedom`
+## Tests
 
 ```sh
-npm test             # 21 tests en 4 suites
+npm install
+npm test
+npm run check   # sintaxis de los scripts
 ```
 
-> **Windows (PowerShell):** ejecuta `wsl npm test`.  
-> **WSL / macOS / Linux:** ejecuta `npm test` directamente.
+## Licencias
 
-## 📄 Licencia
-
-MIT
+El código se publica con licencia MIT. Las fotografías proceden de Wikimedia Commons y conservan su propia licencia, indicada en cada ficha. La tipografía Figtree usa la licencia [OFL](fonts/OFL.txt).

@@ -1,65 +1,58 @@
 const { test, describe, beforeEach, afterEach } = require('node:test');
 const assert = require('node:assert');
-const { setupGlobalDOM, clearDOM, loadScript } = require('./helpers');
+const { loadApp, unloadApp } = require('./helpers');
 
-beforeEach(() => {
-    setupGlobalDOM();
-    loadScript();
-    localStorage.setItem('wildpedia_session', 'testuser');
-});
+const session = { wildpedia_session: 'testuser' };
+const favButton = key => document.querySelector(`.fav-btn[data-animal="${key}"]`);
 
-afterEach(() => {
-    clearDOM();
-});
+describe('Sistema de favoritos', () => {
+    beforeEach(() => loadApp({ storage: session }));
+    afterEach(unloadApp);
 
-describe('Sistema de Favoritos', () => {
-
-    test('toggleFavorite añade un animal a favoritos', () => {
-        const favs = toggleFavorite('leon');
-        assert.ok(favs.includes('leon'));
-    });
-
-    test('toggleFavorite elimina un animal de favoritos si ya existe', () => {
-        toggleFavorite('leon');
-        const favs = toggleFavorite('leon');
-        assert.ok(!favs.includes('leon'));
-    });
-
-    test('isFavorite devuelve true después de añadir', () => {
-        toggleFavorite('delfin');
-        assert.strictEqual(isFavorite('delfin'), true);
-    });
-
-    test('isFavorite devuelve false para un animal no favorito', () => {
+    test('empieza vacío', () => {
+        assert.deepStrictEqual(getFavorites(), []);
         assert.strictEqual(isFavorite('oso'), false);
     });
 
-    test('getFavorites devuelve un array vacío inicialmente', () => {
-        assert.deepStrictEqual(getFavorites(), []);
+    test('toggleFavorite añade, quita y devuelve la lista actualizada', () => {
+        assert.deepStrictEqual(toggleFavorite('leon'), ['leon']);
+        assert.deepStrictEqual(toggleFavorite('delfin'), ['leon', 'delfin']);
+        assert.strictEqual(isFavorite('delfin'), true);
+        assert.deepStrictEqual(toggleFavorite('leon'), ['delfin']);
     });
 
-    test('los favoritos persisten en localStorage', () => {
+    test('persiste en localStorage', () => {
         toggleFavorite('leon');
-        toggleFavorite('delfin');
-        const stored = JSON.parse(localStorage.getItem('animalia_favorites'));
-        assert.ok(stored.includes('leon'));
-        assert.ok(stored.includes('delfin'));
+        assert.deepStrictEqual(JSON.parse(localStorage.getItem('wildpedia_favorites')), ['leon']);
     });
 
-    test('updateFavButtons marca el botón como activo para favoritos', () => {
+    test('el botón refleja el estado con aria-pressed', () => {
+        assert.strictEqual(favButton('leon').getAttribute('aria-pressed'), 'false');
         toggleFavorite('leon');
-        const btn = document.querySelector('.fav-btn[data-animal="leon"]');
-        assert.ok(btn.classList.contains('active'));
-        assert.strictEqual(btn.textContent, '♥');
+        assert.strictEqual(favButton('leon').getAttribute('aria-pressed'), 'true');
     });
 
-    test('toggleFavorite devuelve el array actualizado', () => {
-        const r1 = toggleFavorite('leon');
-        assert.strictEqual(r1.length, 1);
-        const r2 = toggleFavorite('delfin');
-        assert.strictEqual(r2.length, 2);
-        const r3 = toggleFavorite('leon');
-        assert.strictEqual(r3.length, 1);
+    test('la sección muestra las tarjetas guardadas y oculta el aviso', () => {
+        toggleFavorite('leon');
+        assert.strictEqual(document.querySelectorAll('#favoritesGrid .animal-card').length, 1);
+        assert.strictEqual(document.getElementById('emptyFavs').hidden, true);
+    });
+});
+
+describe('Favoritos sin sesión y datos heredados', () => {
+    afterEach(unloadApp);
+
+    test('sin sesión no se guarda nada', () => {
+        loadApp();
+        toggleFavorite('leon');
+        assert.strictEqual(localStorage.getItem('wildpedia_favorites'), null);
+        assert.strictEqual(document.getElementById('emptyFavsLogin').hidden, false);
     });
 
+    test('migra las claves animalia_* sin perder datos', () => {
+        loadApp({ storage: { ...session, animalia_favorites: '["orca"]', animalia_lang: 'en' } });
+        assert.deepStrictEqual(getFavorites(), ['orca']);
+        assert.strictEqual(document.documentElement.lang, 'en');
+        assert.strictEqual(localStorage.getItem('animalia_favorites'), null);
+    });
 });

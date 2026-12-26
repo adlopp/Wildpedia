@@ -1,40 +1,53 @@
 const { test, describe, beforeEach, afterEach } = require('node:test');
 const assert = require('node:assert');
-const { setupGlobalDOM, clearDOM, loadScript } = require('./helpers');
+const { loadApp, unloadApp, read } = require('./helpers');
 
-beforeEach(() => {
-    setupGlobalDOM();
-    loadScript();
-});
+describe('Internacionalización', () => {
+    let app;
+    beforeEach(() => { app = loadApp(); });
+    afterEach(unloadApp);
 
-afterEach(() => {
-    clearDOM();
-});
-
-describe('Internacionalización (i18n)', () => {
-
-    test('t() devuelve el valor correcto para una clave existente', () => {
-        assert.strictEqual(t('nav.inicio'), 'Inicio');
+    test('t() traduce según el idioma y devuelve la clave si no existe', () => {
+        assert.strictEqual(t('nav.aves'), 'Aves');
         setLang('en');
-        assert.strictEqual(t('nav.inicio'), 'Home');
-    });
-
-    test('t() devuelve la clave si no encuentra traducción', () => {
+        assert.strictEqual(t('nav.aves'), 'Birds');
         assert.strictEqual(t('clave.inexistente'), 'clave.inexistente');
     });
 
-    test('cambiar idioma actualiza el placeholder del buscador', () => {
-        const input = document.getElementById('searchInput');
-        assert.ok(input.placeholder.includes('Buscar'));
+    test('cambiar idioma traduce también las tarjetas', () => {
+        const name = () => document.querySelector('#mamiferos .animal-card h3').textContent;
+        assert.strictEqual(name(), 'León');
         setLang('en');
-        assert.ok(input.placeholder.includes('Search'));
+        assert.strictEqual(name(), 'Lion');
     });
 
-    test('cambiar idioma persiste en localStorage', () => {
+    test('cambiar idioma conserva los enlaces del pie', () => {
         setLang('en');
-        assert.strictEqual(localStorage.getItem('animalia_lang'), 'en');
+        assert.ok(document.querySelector('.colophon a[href="https://github.com/adlopp"]'));
+    });
+
+    test('persiste en localStorage', () => {
+        setLang('en');
+        assert.strictEqual(localStorage.getItem('wildpedia_lang'), 'en');
         setLang('es');
-        assert.strictEqual(localStorage.getItem('animalia_lang'), 'es');
+        assert.strictEqual(localStorage.getItem('wildpedia_lang'), 'es');
     });
 
+    test('los dos idiomas tienen las mismas claves y cubren todo lo que se usa', () => {
+        const { es, en } = app.i18n;
+        assert.deepStrictEqual(Object.keys(es).sort(), Object.keys(en).sort());
+        const inHtml = [...read('index.html').matchAll(/data-i18n(?:-label|-placeholder)?="([^"]+)"/g)].map(m => m[1]);
+        const inScript = [...read('script.js').matchAll(/'((?:auth|toast|wiki|detail|photo|fav|section|count|tools|carousel)\.[\w.]+)'/g)].map(m => m[1]);
+        const used = new Set([...inHtml, ...inScript]);
+        assert.deepStrictEqual([...used].filter(key => !(key in es)), []);
+        assert.deepStrictEqual(Object.keys(es).filter(key => !used.has(key)), []);
+    });
+
+    test('el texto inicial del HTML coincide con el diccionario español', () => {
+        const html = require('linkedom').parseHTML(read('index.html')).document;
+        html.querySelectorAll('[data-i18n]').forEach(el => {
+            const key = el.getAttribute('data-i18n');
+            assert.strictEqual(el.textContent, app.i18n.es[key], key);
+        });
+    });
 });

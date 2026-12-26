@@ -19,23 +19,31 @@ npm test             # ejecutar tests (Node test runner + linkedom)
 
 ## Arquitectura
 
-- `index.html` — 16 animales en 4 categorías + buscador + filtros + sección favoritos
-- `styles.css` — theming vía CSS variables (`[data-theme="dark"]`), responsive (3 breakpoints), animaciones fade-in
-- `script.js` — objeto `animals` con datos, buscador en tiempo real, filtros por categoría, favoritos (localStorage), modal dinámico, contadores animados, animal aleatorio, IntersectionObserver
+- `index.html` — estructura semántica, metadatos SEO/Open Graph y textos en español
+- `i18n.js` — textos de interfaz en español e inglés
+- `animals.js` — objeto `animals`: 50 fichas (categoría, nombre científico, foto con crédito y textos en ambos idiomas). El orden define el del catálogo
+- `script.js` — render de tarjetas, buscador, filtros, favoritos, diálogos, cuenta demo y artículo de Wikipedia
+- `styles.css` — variables CSS, tema oscuro (`[data-theme="dark"]`), responsive (960 y 640 px)
+- `fonts/` — Figtree variable (licencia OFL)
+
+Los scripts se cargan con `defer` y en este orden: `i18n.js`, `animals.js`, `script.js`.
 
 ## Características clave
 
-- **Buscador** — filtra tarjetas por nombre en tiempo real (input en hero)
-- **Filtros** — píldoras interactivas: Todos / Mamíferos / Aves / Reptiles / Acuáticos / Favoritos
-- **Favoritos** — botón corazón en cada tarjeta, persiste en localStorage, sección propia
-- **Animal aleatorio** — botón 🎲 en la navbar abre un modal con un animal al azar
-- **Notificaciones toast** — feedback visual al añadir/eliminar favoritos
-- **Idioma** — botón 🇬🇧/🇪🇸 en la navbar cambia entre español/inglés, persiste en localStorage
+- **Buscador** — por nombre común o científico, sin distinguir tildes; sugerencias manejables con teclado
+- **Filtros** — Todos / Mamíferos / Aves / Reptiles / Acuáticos / Favoritos
+- **Favoritos** — requieren sesión (cuenta demo), persisten en localStorage
+- **Animal al azar** — abre la ficha de cualquier animal
+- **Idioma** — español/inglés, persiste en localStorage y traduce también las fichas
+- **Diálogos** — `<dialog>` nativo
 
 ## Convenciones
 
-- Imágenes externas (Unsplash): si fallan, el JS global las oculta y el CSS muestra un gradiente de fondo
-- Modo oscuro persiste en `localStorage`
-- Cada `article.animal-card` tiene `data-animal` que mapea al key en `animals` de `script.js`
-- `fav-btn` con `data-animal` para el sistema de favoritos
+- Fotos de Wikimedia Commons con autor y licencia obligatorios en `animals.js`. Comprobar siempre que la foto corresponde al animal. Usar solo los anchos de `THUMB_WIDTHS`: Wikimedia rechaza otros
+- Si una foto falla se oculta y queda el fondo plano de `--tint`
+- Cada `article.animal-card` y cada `.fav-btn` llevan `data-animal`, que es la clave en `animals`
+- Textos nuevos: clave en `es` y `en` de `i18n.js`, y `data-i18n` o `data-i18n-label` en el HTML. Los tests comproban que coinciden
+- Claves de localStorage con prefijo `wildpedia_`, salvo `theme`
+- Estilo: verde de marca, tarjetas redondeadas con sombra suave, píldoras y botones redondos. Iconos en el sprite SVG de `index.html`, sin emojis
+- Catálogo en carrusel por categoría; al filtrar o buscar pasa a cuadrícula (`.is-grid`)
 - Sin comentarios en código. Código limpio, modular, mantenible.

@@ -1,9 +1,10 @@
 {
   "name": "wildpedia",
   "version": "1.0.0",
-  "description": "Explorador visual del reino animal con buscador, filtros, favoritos y modo oscuro. Proyecto frontend vanilla.",
+  "description": "Guía ilustrada de 50 animales con buscador, filtros, favoritos y modo oscuro. HTML, CSS y JavaScript sin frameworks.",
   "scripts": {
     "test": "node --test tests/*.test.js",
+    "check": "node --check i18n.js && node --check animals.js && node --check script.js",
     "test:watch": "node --test --watch tests/*.test.js"
   },
   "keywords": [],

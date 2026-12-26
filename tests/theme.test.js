@@ -1,41 +1,26 @@
 const { test, describe, beforeEach, afterEach } = require('node:test');
 const assert = require('node:assert');
-const { setupGlobalDOM, clearDOM, loadScript } = require('./helpers');
+const { loadApp, unloadApp } = require('./helpers');
 
-beforeEach(() => {
-    setupGlobalDOM();
-    loadScript();
-});
+describe('Modo oscuro', () => {
+    const theme = () => document.documentElement.getAttribute('data-theme');
+    const toggle = () => document.getElementById('themeToggle');
 
-afterEach(() => {
-    clearDOM();
-});
-
-describe('Modo Oscuro', () => {
+    beforeEach(() => loadApp());
+    afterEach(unloadApp);
 
     test('el tema por defecto es claro', () => {
-        assert.strictEqual(document.documentElement.getAttribute('data-theme'), null);
+        assert.strictEqual(theme(), null);
+        assert.strictEqual(toggle().getAttribute('aria-label'), 'Modo oscuro');
     });
 
-    test('hacer clic en themeToggle activa el modo oscuro', () => {
-        document.getElementById('themeToggle').click();
-
-        assert.strictEqual(document.documentElement.getAttribute('data-theme'), 'dark');
-    });
-
-    test('hacer clic dos veces vuelve al modo claro', () => {
-        document.getElementById('themeToggle').click();
-        document.getElementById('themeToggle').click();
-
-        assert.strictEqual(document.documentElement.getAttribute('data-theme'), 'light');
-    });
-
-    test('el modo oscuro persiste en localStorage', () => {
-        document.getElementById('themeToggle').click();
+    test('el botón alterna el tema, su etiqueta y lo persiste', () => {
+        toggle().click();
+        assert.strictEqual(theme(), 'dark');
+        assert.strictEqual(toggle().getAttribute('aria-label'), 'Modo claro');
         assert.strictEqual(localStorage.getItem('theme'), 'dark');
-
-        document.getElementById('themeToggle').click();
+        toggle().click();
+        assert.strictEqual(theme(), 'light');
         assert.strictEqual(localStorage.getItem('theme'), 'light');
     });
-
 });

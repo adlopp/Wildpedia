@@ -1,68 +1,62 @@
 const { test, describe, beforeEach, afterEach } = require('node:test');
 const assert = require('node:assert');
-const { setupGlobalDOM, clearDOM, loadScript } = require('./helpers');
+const { loadApp, unloadApp, type, visibleAnimals } = require('./helpers');
 
-beforeEach(() => {
-    setupGlobalDOM();
-    loadScript();
-});
+const press = key => {
+    const event = new Event('keydown', { cancelable: true });
+    event.key = key;
+    document.getElementById('searchInput').dispatchEvent(event);
+};
 
-afterEach(() => {
-    clearDOM();
-});
+describe('Buscador y filtros', () => {
+    let app;
+    beforeEach(() => { app = loadApp(); });
+    afterEach(unloadApp);
 
-describe('Buscador y Filtros', () => {
-
-    test('applyFilter con "all" muestra todas las tarjetas', () => {
-        document.querySelector('.filter-pill[data-filter="all"]').classList.add('active');
-        applyFilter();
-        const hidden = document.querySelectorAll('.animal-card.hidden');
-        assert.strictEqual(hidden.length, 0);
+    test('sin filtros se ven todos los animales de los datos', () => {
+        assert.deepStrictEqual(visibleAnimals().sort(), Object.keys(app.animals).sort());
+        assert.strictEqual(document.getElementById('resultCount').textContent, '50 animales');
     });
 
-    test('applyFilter con "mamiferos" oculta tarjetas de otras categorías', () => {
-        document.querySelector('.filter-pill[data-filter="all"]').classList.remove('active');
-        document.querySelector('.filter-pill[data-filter="mamiferos"]').classList.add('active');
-        applyFilter();
-
-        const visible = document.querySelectorAll('.animal-card:not(.hidden)');
-        assert.strictEqual(visible.length, 1);
-        assert.strictEqual(visible[0].dataset.animal, 'leon');
+    test('filtrar por categoría deja solo esa categoría', () => {
+        setFilter('mamiferos');
+        assert.ok(visibleAnimals().length > 0);
+        assert.ok(visibleAnimals().every(key => app.animals[key].category === 'mamiferos'));
     });
 
-    test('escribir en el buscador oculta tarjetas que no coinciden', () => {
-        const input = document.getElementById('searchInput');
-        input.value = 'delf';
-        input.dispatchEvent(new Event('input'));
-
-        const visible = document.querySelectorAll('.animal-card:not(.hidden)');
-        assert.strictEqual(visible.length, 1);
-        assert.strictEqual(visible[0].dataset.animal, 'delfin');
+    test('ignora mayúsculas y tildes', () => {
+        ['leon', 'LEÓN', 'león'].forEach(term => {
+            type(term);
+            assert.ok(visibleAnimals().includes('leon'), term);
+        });
     });
 
-    test('limpiar el buscador muestra todas las tarjetas', () => {
-        const input = document.getElementById('searchInput');
-        input.value = 'xyz';
-        input.dispatchEvent(new Event('input'));
-
-        const hidden = document.querySelectorAll('.animal-card.hidden');
-        assert.strictEqual(hidden.length, 2);
-
-        input.value = '';
-        input.dispatchEvent(new Event('input'));
-
-        const hiddenAfter = document.querySelectorAll('.animal-card.hidden');
-        assert.strictEqual(hiddenAfter.length, 0);
+    test('busca por nombre científico', () => {
+        type('carcharodon');
+        assert.deepStrictEqual(visibleAnimals(), ['tiburon']);
     });
 
-    test('la búsqueda es case-insensitive', () => {
-        const input = document.getElementById('searchInput');
-        input.value = 'DELF';
-        input.dispatchEvent(new Event('input'));
-
-        const visible = document.querySelectorAll('.animal-card:not(.hidden)');
-        assert.strictEqual(visible.length, 1);
-        assert.strictEqual(visible[0].dataset.animal, 'delfin');
+    test('avisa si no hay resultados y se recupera al borrar', () => {
+        type('xyz');
+        assert.deepStrictEqual(visibleAnimals(), []);
+        assert.strictEqual(document.getElementById('searchEmpty').hidden, false);
+        document.getElementById('searchClear').click();
+        assert.strictEqual(visibleAnimals().length, 50);
+        assert.strictEqual(document.getElementById('searchEmpty').hidden, true);
     });
 
+    test('las sugerencias se eligen con el teclado y abren la ficha', () => {
+        type('orca');
+        press('ArrowDown');
+        assert.strictEqual(document.getElementById('searchInput').getAttribute('aria-activedescendant'), 'option-orca');
+        press('Enter');
+        assert.strictEqual(document.getElementById('animalModal').open, true);
+        assert.strictEqual(document.getElementById('animalModalTitle').textContent, 'Orca');
+    });
+
+    test('navegar a una sección quita el filtro que la ocultaba', () => {
+        setFilter('aves');
+        document.querySelector('.nav-menu a[href="#reptiles"]').click();
+        assert.strictEqual(document.getElementById('reptiles').hidden, false);
+    });
 });

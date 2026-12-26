@@ -1,86 +1,50 @@
 [English](README.md) | [Español](README.es.md)
 
-# 🐾 Wildpedia — Animal Encyclopedia
+# Wildpedia
 
-Visual explorer of the animal kingdom with search, filters, favorites, and dark mode.  
-**Vanilla** frontend project (no frameworks, no build tools).
+An illustrated guide to 50 animals: mammals, birds, reptiles and aquatic life. Built with HTML, CSS and JavaScript, with no frameworks and no build step.
 
-## ✨ Features
+**Live site:** [adlopp.github.io/Wildpedia](https://adlopp.github.io/Wildpedia/)
 
-| Feature | Detail |
-|---|---|
-| 🔍 **Real-time search** | Filters 16 animals by name as you type, suggestions dropdown with relevance ordering |
-| 🏷️ **Category filters** | Mammals, Birds, Reptiles, Aquatic + Favorites |
-| ❤️ **Persistent favorites** | Saved in localStorage, requires login, dedicated section |
-| 🌙 **Dark mode** | Persists in localStorage |
-| 🌐 **ES/EN language** | Full translation, persists in localStorage |
-| 🎲 **Random animal** | Surprise modal with one click |
-| 📱 **Responsive** | 3 breakpoints: desktop, tablet, mobile |
-| 🎬 **Animations** | Fade-in with IntersectionObserver, animated counters |
-| 🔐 **Demo login** | Register/login with validation, session in localStorage |
-| 👁️ **Password toggle** | Show/hide button on password fields |
-| 🗑️ **Account management** | Logout and delete account (with password re-entry) |
-| 🔄 **Carousel navigation** | ◀ ▶ arrows to slide through cards per category |
-| 🎯 **Empty search state** | Friendly message when no results match |
-| 🌍 **Contact footer** | Email and phone in the footer |
+## What it does
 
-## 🚀 Preview
+- Search by common or scientific name, ignoring accents, with keyboard-friendly suggestions.
+- Category filters and a favorites section.
+- An entry for each animal with habitat, diet, lifespan, a Wikipedia link and the photo credit.
+- Spanish and English, light and dark mode.
+- A random animal and a random Wikipedia article.
+- A demo account for saving favorites.
 
-🌐 **Live:** [https://adlopp.github.io/Wildpedia/](https://adlopp.github.io/Wildpedia/)
+Data is kept in the browser's `localStorage`. **The account is a demo: the password is stored unencrypted.** Do not use a real one.
 
-Or open directly in the browser:
-
-```sh
-explorer.exe index.html        # Windows (WSL)
-open index.html                # macOS
-xdg-open index.html            # Linux
-```
-
-Or with a local server:
+## Run it locally
 
 ```sh
 npx serve .
 ```
 
-## 🗂️ Structure
+You can also open `index.html` directly in a browser.
+
+## Structure
 
 ```
-├── index.html       # Semantic HTML with data-i18n
-├── styles.css       # CSS variables, dark mode, responsive
-├── script.js        # Logic: search, filters, favorites, i18n, modal
-├── tests/           # Tests with Node test runner + linkedom
-│   ├── helpers.js   # DOM setup (linkedom), mocks
-│   ├── i18n.test.js
-│   ├── favorites.test.js
-│   ├── search.test.js
-│   └── theme.test.js
-├── package.json
-└── AGENTS.md        # Instructions for OpenCode
+index.html      Structure, metadata and Spanish copy
+styles.css      Styles, dark theme and responsive layout
+i18n.js         Interface copy in Spanish and English
+animals.js      Data for the 50 entries, with photo credits
+script.js       Catalog, search, filters, favorites and dialogs
+fonts/          Figtree typeface
+tests/          Tests with node --test and linkedom
 ```
 
-> All data (favorites, theme, language, users) is stored in the browser's `localStorage`.  
-> Registration / login is client-side only (demo purpose). No data is sent to any server.
-
-## 🧠 What it demonstrates
-
-- **DOM manipulation** — dynamic modals, node cloning
-- **Events** — delegation, propagation, real-time form input
-- **Browser APIs** — `localStorage`, `IntersectionObserver`, `requestAnimationFrame`
-- **Modern CSS** — variables, `backdrop-filter`, `object-fit`, transitions
-- **i18n pattern** — translation object with fallback
-- **UX** — visual feedback (toast), empty states, preference persistence
-
-## 📦 Stack
-
-`HTML5` · `CSS3` · `JavaScript (ES6+)` · Tests: `node --test` + `linkedom`
+## Tests
 
 ```sh
-npm test             # 21 tests in 4 suites
+npm install
+npm test
+npm run check   # script syntax
 ```
 
-> **Windows (PowerShell):** run `wsl npm test`.  
-> **WSL / macOS / Linux:** run `npm test` directly.
+## Licenses
 
-## 📄 License
-
-MIT
+The code is released under the MIT license. Photographs come from Wikimedia Commons and keep their own licenses, credited in each entry. The Figtree typeface uses the [OFL](fonts/OFL.txt) license.
